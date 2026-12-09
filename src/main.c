@@ -16,6 +16,7 @@
 
 #include <gint/display.h>
 #include <gint/keyboard.h>
+#include <gint/gint.h>
 #include <string.h>
 #include "powers.h"
 
@@ -144,7 +145,17 @@ static void start_new_input(void)
 
 int main(void)
 {
+    /* Po navratu z main() (klavesa EXIT) jit do menu tak, aby slo doplnek
+       spustit znovu. Bez tohoto se ho OS pri dalsim vyberu pokusi jen
+       "obnovit", on se hned zase ukonci a vypada to, ze nejde spustit. */
+    gint_setrestart(1);
+
+    /* Pri opakovanem spusteni zacit vzdy s cistym stavem */
+    input_len = 0;
     input[0] = 0;
+    line_count = 0;
+    scroll = 0;
+    computed = 0;
 
     while(1) {
         draw();
